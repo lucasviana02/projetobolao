@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BolãoPro — Protótipo SaaS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --preto:#0b0b0b; --fundo:#0f0f0f; --card:#161616; --card2:#1e1e1e;
+  --verde:#00e676; --verde2:#00c853; --verde3:#005a23;
+  --ouro:#ffd600; --branco:#f5f5f5; --cinza:#888; --borda:#2a2a2a;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--fundo);color:var(--branco);min-height:100vh;overflow-x:hidden}
+
+/* TELAS */
+.tela{display:none;min-height:100vh;animation:fadeIn .3s ease}
+.tela.ativa{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ======== LANDING ======== */
+#t-landing {
+  background:var(--preto);
+}
+
+.lp-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 5%;position:sticky;top:0;z-index:100;
+  background:rgba(11,11,11,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--borda)
+}
+.lp-logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;
+  background:linear-gradient(90deg,var(--verde),var(--ouro));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lp-nav-btns{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;transition:all .2s}
+.btn-outline{background:transparent;border:1px solid var(--borda);color:var(--branco)}
+.btn-outline:hover{border-color:var(--verde);color:var(--verde)}
+.btn-verde{background:var(--verde);color:#000;font-weight:600}
+.btn-verde:hover{background:var(--verde2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,230,118,.25)}
+.btn-sm{padding:7px 16px;font-size:.8rem}
+
+.hero{
+  padding:100px 5% 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  max-width:1200px;margin:0 auto
+}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:60px 5%}}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:500;
+  background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:var(--verde);
+  padding:4px 12px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-family:'Syne',sans-serif;font-size:3.2rem;font-weight:800;line-height:1.1;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(90deg,var(--verde),var(--ouro));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1rem;color:var(--cinza);line-height:1.7;margin-bottom:32px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero-card{
+  background:var(--card);border:1px solid var(--borda);border-radius:var(--r);
+  padding:24px;position:relative;overflow:hidden
+}
+.hero-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;
+  background:radial-gradient(circle,rgba(0,230,118,.12),transparent 70%);pointer-events:none}
+.hero-card-title{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--cinza);margin-bottom:14px}
+.bolao-mini{background:var(--card2);border:1px solid var(--borda);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.bolao-mini-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bolao-mini-nome{font-weight:600;font-size:.88rem}
+.bolao-mini-badge{font-size:.65rem;padding:2px 8px;border-radius:10px;font-weight:600}
+.badge-v{background:rgba(0,230,118,.15);color:var(--verde);border:1px solid rgba(0,230,118,.3)}
+.badge-a{background:rgba(255,214,0,.12);color:var(--ouro);border:1px solid rgba(255,214,0,.3)}
+.badge-r{background:rgba(255,80,80,.1);color:#ff5252;border:1px solid rgba(255,80,80,.3)}
+.bolao-mini-info{font-size:.75rem;color:var(--cinza);display:flex;gap:12px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.stat-box{background:var(--card2);border-radius:8px;padding:10px;text-align:center}
+.stat-n{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--verde)}
+.stat-l{font-size:.65rem;color:var(--cinza);margin-top:2px}
+
+.features{padding:80px 5%;max-width:1200px;margin:0 auto}
+.sec-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--verde);margin-bottom:12px}
+.sec-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:40px;line-height:1.2}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.feat-grid{grid-template-columns:1fr}}
+.feat-card{background:var(--card);border:1px solid var(--borda);border-radius:var(--r);padding:24px;
+  transition:border-color .2s,transform .2s}
+.feat-card:hover{border-color:var(--verde3);transform:translateY(-2px)}
+.feat-icon{font-size:2rem;margin-bottom:14px}
+.feat-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:8px}
+.feat-card p{font-size:.83rem;color:var(--cinza);line-height:1.6}
+
+.pricing{padding:80px 5%;max-width:1200px;margin:0 auto;text-align:center}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+@media(max-width:800px){.price-grid{grid-template-columns:1fr}}
+.price-card{background:var(--card);border:1px solid var(--borda);border-radius:var(--r);padding:28px}
+.price-card.destaque{border-color:var(--verde);position:relative}
+.price-destaque-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--verde);color:#000;font-size:.7rem;font-weight:700;
+  padding:3px 14px;border-radius:20px;white-space:nowrap}
+.price-nome{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--cinza);font-weight:600;margin-bottom:10px}
+.price-val{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;margin-bottom:4px}
+.price-val span{font-size:1rem;font-weight:400;color:var(--cinza)}
+.price-desc{font-size:.8rem;color:var(--cinza);margin-bottom:20px}
+.price-list{list-style:none;margin-bottom:24px}
+.price-list li{font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--borda);color:#ccc;display:flex;gap:8px;align-items:center}
+.price-list li:last-child{border:none}
+.price-list li::before{content:'✓';color:var(--verde);font-weight:700;flex-shrink:0}
+
+.lp-footer{text-align:center;padding:40px 5%;border-top:1px solid var(--borda);color:var(--cinza);font-size:.82rem}
+
+/* ======== DASHBOARD ======== */
+#t-dashboard{background:var(--fundo)}
+.dash-layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+@media(max-width:900px){.dash-layout{grid-template-columns:1fr}}
+
+.sidebar{background:var(--card);border-right:1px solid var(--borda);padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+@media(max-width:900px){.sidebar{display:none}}
+.sidebar-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;padding:0 20px 24px;
+  background:linear-gradient(90deg,var(--verde),var(--ouro));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  border-bottom:1px solid var(--borda);margin-bottom:12px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:.85rem;
+  color:var(--cinza);cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.sidebar-item:hover{color:var(--branco);background:rgba(255,255,255,.04)}
+.sidebar-item.ativo{color:var(--verde);border-left-color:var(--verde);background:rgba(0,230,118,.06)}
+.sidebar-item .si{font-size:1rem;width:20px;text-align:center}
+.sidebar-sec{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:#444;padding:16px 20px 6px}
+
+.dash-main{padding:32px}
+.dash-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+.dash-topbar h1{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800}
+.dash-topbar p{font-size:.82rem;color:var(--cinza);margin-top:2px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--verde),var(--ouro));
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#000}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+@media(max-width:1000px){.kpi-grid{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--borda);border-radius:var(--r);padding:18px}
+.kpi-lbl{font-size:.72rem;color:var(--cinza);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:500}
+.kpi-val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700}
+.kpi-sub{font-size:.72rem;margin-top:4px}
+.kpi-up{color:var(--verde)}
+.kpi-dn{color:#ff5252}
+
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+.dcard{background:var(--card);border:1px solid var(--borda);border-radius:var(--r);padding:20px}
+.dcard-title{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between}
+.dcard-title span{font-size:.72rem;color:var(--cinza);font-weight:400;font-family:'DM Sans',sans-serif}
+
+.bolao-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--borda)}
+.bolao-row:last-child{border:none}
+.bolao-row-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.bi-copa{background:rgba(0,230,118,.1)}
+.bi-br{background:rgba(255,214,0,.1)}
+.bi-cl{background:rgba(52,152,219,.1)}
+.bolao-row-info{flex:1}
+.bolao-row-nome{font-size:.85rem;font-weight:600}
+.bolao-row-sub{font-size:.72rem;color:var(--cinza);margin-top:1px}
+.bolao-row-right{text-align:right}
+.bolao-row-val{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--verde)}
+.bolao-row-part{font-size:.7rem;color:var(--cinza)}
+
+.atividade{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--borda);font-size:.8rem}
+.atividade:last-child{border:none}
+.at-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.at-verde{background:var(--verde)}
+.at-ouro{background:var(--ouro)}
+.at-azul{background:#42a5f5}
+.at-txt{flex:1;color:#ccc;line-height:1.4}
+.at-txt strong{color:var(--branco)}
+.at-hora{color:var(--cinza);font-size:.7rem;white-space:nowrap}
+
+.novo-bolao-btn{
+  width:100%;padding:14px;border-radius:var(--r);border:2px dashed var(--borda);
+  background:transparent;color:var(--cinza);font-family:'DM Sans',sans-serif;
+  font-size:.85rem;cursor:pointer;transition:all .2s;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px
+}
+.novo-bolao-btn:hover{border-color:var(--verde);color:var(--verde);background:rgba(0,230,118,.04)}
+
+/* ======== BOLÃO PARTICIPANTE ======== */
+#t-participante{background:var(--fundo)}
+.part-header{
+  background:linear-gradient(135deg,#0a1f0e,#0f0f0f);
+  border-bottom:1px solid var(--borda);
+  padding:20px 5%;display:flex;align-items:center;justify-content:space-between
+}
+.part-logo{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;
+  background:linear-gradient(90deg,var(--verde),var(--ouro));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.part-hero{
+  background:linear-gradient(135deg,#0d1f10,#0f0f0f);
+  padding:40px 5%;text-align:center;border-bottom:1px solid var(--borda)
+}
+.part-camp-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);
+  color:var(--verde);font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:12px
+}
+.part-hero h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:6px}
+.part-hero p{font-size:.85rem;color:var(--cinza);margin-bottom:20px}
+.part-stats{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.part-stat{text-align:center}
+.part-stat-n{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--verde)}
+.part-stat-l{font-size:.7rem;color:var(--cinza);margin-top:2px}
+
+.part-main{padding:28px 5%;max-width:900px;margin:0 auto}
+.part-tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--borda);
+  border-radius:10px;padding:4px;margin-bottom:24px;width:fit-content}
+.ptab{padding:8px 18px;border-radius:7px;border:none;background:transparent;
+  color:var(--cinza);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;
+  cursor:pointer;transition:all .2s}
+.ptab.ativo{background:var(--verde);color:#000;font-weight:600}
+
+.rank-table{width:100%;border-collapse:collapse}
+.rank-table th{background:var(--card2);color:var(--cinza);font-size:.7rem;text-transform:uppercase;
+  letter-spacing:1px;padding:8px 12px;text-align:left;font-weight:600}
+.rank-table td{padding:10px 12px;border-bottom:1px solid var(--borda);font-size:.83rem}
+.rank-table tr:hover td{background:rgba(255,255,255,.02)}
+.rank-pos{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;width:36px}
+.rank-nome{font-weight:600}
+.rank-pts{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--verde)}
+
+.jogo-card{background:var(--card);border:1px solid var(--borda);border-radius:10px;
+  padding:12px 16px;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jc-time{flex:1;text-align:center;font-weight:600;font-size:.88rem;min-width:80px}
+.jc-score{display:flex;align-items:center;gap:6px}
+.jc-score input{width:52px;background:var(--card2);border:1px solid var(--borda);
+  color:var(--branco);padding:8px;border-radius:6px;text-align:center;font-size:.95rem;
+  font-family:'Syne',sans-serif;font-weight:700}
+.jc-score input:focus{outline:none;border-color:var(--verde)}
+.jc-sep{color:var(--cinza);font-weight:700}
+.jc-info{font-size:.7rem;color:var(--cinza);text-align:center;min-width:80px;line-height:1.4}
+.jc-enc{border-color:var(--verde3);background:rgba(0,230,118,.03)}
+.jc-res{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  background:var(--card2);padding:4px 10px;border-radius:5px;color:var(--branco)}
+
+.convite-box{background:var(--card);border:1px solid var(--borda);border-radius:var(--r);
+  padding:20px;margin-bottom:16px;text-align:center}
+.convite-link{background:var(--card2);border:1px solid var(--borda);border-radius:8px;
+  padding:10px 14px;font-size:.8rem;color:var(--verde);font-family:monospace;
+  display:flex;align-items:center;justify-content:space-between;margin:14px 0;word-break:break-all;text-align:left}
+.copy-btn{background:var(--verde3);border:none;color:var(--verde);padding:4px 10px;
+  border-radius:5px;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0}
+.copy-btn:hover{background:rgba(0,200,83,.3)}
+
+/* NAV TELAS */
+.screen-nav{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:6px}
+.snav-btn{background:var(--card);border:1px solid var(--borda);color:var(--cinza);
+  padding:7px 14px;border-radius:8px;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .2s;white-space:nowrap}
+.snav-btn:hover,.snav-btn.ativo{background:var(--verde);color:#000;border-color:var(--verde);font-weight:600}
+
+.fase-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--verde);background:rgba(0,230,118,.08);
+  border:1px solid rgba(0,230,118,.2);padding:4px 10px;border-radius:4px;
+  margin:16px 0 8px;display:inline-block}
+</style>
+</head>
+<body>
+
+<!-- NAV ENTRE TELAS -->
+<div class="screen-nav">
+  <button class="snav-btn ativo" onclick="showTela('landing')">🌐 Landing</button>
+  <button class="snav-btn" onclick="showTela('dashboard')">📊 Dashboard</button>
+  <button class="snav-btn" onclick="showTela('participante')">👤 Participante</button>
+</div>
+
+<!-- ======================================================== -->
+<!-- TELA 1: LANDING PAGE -->
+<!-- ======================================================== -->
+<div class="tela ativa" id="t-landing">
+  <nav class="lp-nav">
+    <div class="lp-logo">BolãoPro</div>
+    <div class="lp-nav-btns">
+      <button class="btn btn-outline" onclick="showTela('participante')">Ver bolão demo</button>
+      <button class="btn btn-verde" onclick="showTela('dashboard')">Entrar →</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="hero-tag">🚀 Novo — Copa 2026 disponível</div>
+      <h1>O bolão mais<br><span>profissional</span><br>do Brasil</h1>
+      <p>Crie bolões para Copa do Mundo, Brasileirão, Champions e muito mais. Seus amigos entram pelo link, palpitam no celular e o ranking atualiza sozinho.</p>
+      <div class="hero-btns">
+        <button class="btn btn-verde" onclick="showTela('dashboard')">Criar meu bolão grátis →</button>
+        <button class="btn btn-outline" onclick="showTela('participante')">Ver como é por dentro</button>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-card-title">Seus bolões ativos</div>
+        <div class="bolao-mini">
+          <div class="bolao-mini-top">
+            <span class="bolao-mini-nome">⚽ Copa do Mundo 2026</span>
+            <span class="bolao-mini-badge badge-v">Ativo</span>
+          </div>
+          <div class="bolao-mini-info"><span>👥 24 participantes</span><span>💰 R$ 1.200</span><span>📅 11 jun</span></div>
+        </div>
+        <div class="bolao-mini">
+          <div class="bolao-mini-top">
+            <span class="bolao-mini-nome">🏆 Brasileirão 2026</span>
+            <span class="bolao-mini-badge badge-a">Em breve</span>
+          </div>
+          <div class="bolao-mini-info"><span>👥 18 participantes</span><span>💰 R$ 900</span><span>📅 Abr/26</span></div>
+        </div>
+        <div class="bolao-mini">
+          <div class="bolao-mini-top">
+            <span class="bolao-mini-nome">🌟 Champions League</span>
+            <span class="bolao-mini-badge badge-r">Encerrado</span>
+          </div>
+          <div class="bolao-mini-info"><span>👥 12 participantes</span><span>💰 R$ 600</span><span>🏆 Vencedor pago</span></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-n">R$2.7k</div><div class="stat-l">Gerenciado</div></div>
+          <div class="stat-box"><div class="stat-n">54</div><div class="stat-l">Participantes</div></div>
+          <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">Bolões</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="sec-label">Por que o BolãoPro?</div>
+    <div class="sec-title">Tudo que você precisa,<br>nada que você não usa</div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">🔗</div><h3>Convite por link</h3><p>Cada bolão tem seu próprio link único. Compartilha no WhatsApp e pronto — cada participante faz seus palpites direto no celular.</p></div>
+      <div class="feat-card"><div class="feat-icon">📊</div><h3>Ranking automático</h3><p>Inseriu o resultado do jogo, o ranking de todos os participantes atualiza em tempo real. Nada de planilha manual.</p></div>
+      <div class="feat-card"><div class="feat-icon">🏆</div><h3>Múltiplos campeonatos</h3><p>Copa do Mundo, Brasileirão, Champions, Libertadores, NFL. Cada campeonato tem sua estrutura de jogos já configurada.</p></div>
+      <div class="feat-card"><div class="feat-icon">💰</div><h3>Controle financeiro</h3><p>Registro de quem pagou, quanto arrecadou, e distribuição automática dos prêmios conforme o regulamento.</p></div>
+      <div class="feat-card"><div class="feat-icon">⚙️</div><h3>Regras customizáveis</h3><p>Pontos por placar exato, vencedor, saldo de gols, artilheiro — tudo configurável do jeito que você e seus amigos preferem.</p></div>
+      <div class="feat-card"><div class="feat-icon">📱</div><h3>100% no celular</h3><p>Interface responsiva. Seus participantes palpitam direto no celular, sem baixar nada, sem criar conta.</p></div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="sec-label">Preços</div>
+    <div class="sec-title">Simples e transparente</div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-nome">Grátis</div>
+        <div class="price-val">R$0<span>/mês</span></div>
+        <div class="price-desc">Para experimentar</div>
+        <ul class="price-list">
+          <li>1 bolão ativo</li>
+          <li>Até 10 participantes</li>
+          <li>Copa do Mundo</li>
+          <li>Ranking em tempo real</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%" onclick="showTela('dashboard')">Começar grátis</button>
+      </div>
+      <div class="price-card destaque">
+        <div class="price-destaque-tag">Mais popular</div>
+        <div class="price-nome">Pro</div>
+        <div class="price-val">R$19<span>/mês</span></div>
+        <div class="price-desc">Para quem leva a sério</div>
+        <ul class="price-list">
+          <li>Bolões ilimitados</li>
+          <li>Participantes ilimitados</li>
+          <li>Todos os campeonatos</li>
+          <li>Controle financeiro</li>
+          <li>Histórico de temporadas</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <button class="btn btn-verde" style="width:100%" onclick="showTela('dashboard')">Assinar Pro →</button>
+      </div>
+      <div class="price-card">
+        <div class="price-nome">Por bolão</div>
+        <div class="price-val">R$9<span>/bolão</span></div>
+        <div class="price-desc">Paga só quando usar</div>
+        <ul class="price-list">
+          <li>1 bolão completo</li>
+          <li>Participantes ilimitados</li>
+          <li>Campeonato à escolha</li>
+          <li>Acesso por 6 meses</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%" onclick="showTela('dashboard')">Comprar bolão</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lp-footer">
+    <div class="lp-logo" style="margin-bottom:12px">BolãoPro</div>
+    <p>O melhor lugar para seus bolões de futebol. Copa, Brasileirão, Champions e muito mais.</p>
+  </footer>
+</div>
+
+<!-- ======================================================== -->
+<!-- TELA 2: DASHBOARD DO CRIADOR -->
+<!-- ======================================================== -->
+<div class="tela" id="t-dashboard">
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">BolãoPro</div>
+      <div class="sidebar-sec">Principal</div>
+      <div class="sidebar-item ativo"><span class="si">📊</span> Dashboard</div>
+      <div class="sidebar-item"><span class="si">⚽</span> Meus Bolões</div>
+      <div class="sidebar-item"><span class="si">🏆</span> Campeonatos</div>
+      <div class="sidebar-item"><span class="si">💰</span> Financeiro</div>
+      <div class="sidebar-sec">Conta</div>
+      <div class="sidebar-item"><span class="si">👥</span> Participantes</div>
+      <div class="sidebar-item"><span class="si">⚙️</span> Configurações</div>
+      <div class="sidebar-item"><span class="si">💳</span> Plano Pro</div>
+      <div style="padding:20px;margin-top:auto">
+        <div style="background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);border-radius:10px;padding:14px;font-size:.78rem">
+          <div style="font-weight:600;color:var(--verde);margin-bottom:4px">✨ Plano Pro</div>
+          <div style="color:var(--cinza);line-height:1.5">Copa 2026 ativa.<br>Próx. cobrança: 11/07</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1>Bom dia, Marcos 👋</h1>
+          <p>Copa do Mundo começa em 10 dias</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="btn btn-verde btn-sm" onclick="showCriarBolao()">+ Novo Bolão</button>
+          <div class="avatar">MS</div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">Bolões ativos</div>
+          <div class="kpi-val">3</div>
+          <div class="kpi-sub kpi-up">+1 este mês</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Participantes totais</div>
+          <div class="kpi-val">54</div>
+          <div class="kpi-sub kpi-up">↑ 12 novos</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Total arrecadado</div>
+          <div class="kpi-val" style="font-size:1.4rem">R$2.700</div>
+          <div class="kpi-sub kpi-up">R$1.200 confirmado</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Palpites recebidos</div>
+          <div class="kpi-val">41/54</div>
+          <div class="kpi-sub" style="color:var(--ouro)">13 pendentes</div>
+        </div>
+      </div>
+
+      <button class="novo-bolao-btn" onclick="showCriarBolao()">
+        ➕ Criar novo bolão
+      </button>
+
+      <!-- Bolões + Atividade -->
+      <div class="dash-grid">
+        <div class="dcard">
+          <div class="dcard-title">Meus bolões <span>Ver todos →</span></div>
+          <div class="bolao-row">
+            <div class="bolao-row-icon bi-copa">⚽</div>
+            <div class="bolao-row-info">
+              <div class="bolao-row-nome">Copa do Mundo 2026</div>
+              <div class="bolao-row-sub">24 participantes · 41 palpites</div>
+            </div>
+            <div class="bolao-row-right">
+              <div class="bolao-row-val">R$1.200</div>
+              <div class="bolao-row-part"><span style="color:var(--verde)">●</span> Ativo</div>
+            </div>
+          </div>
+          <div class="bolao-row">
+            <div class="bolao-row-icon bi-br">🏆</div>
+            <div class="bolao-row-info">
+              <div class="bolao-row-nome">Brasileirão 2026</div>
+              <div class="bolao-row-sub">18 participantes · 0 palpites</div>
+            </div>
+            <div class="bolao-row-right">
+              <div class="bolao-row-val">R$900</div>
+              <div class="bolao-row-part" style="color:var(--ouro)">● Em breve</div>
+            </div>
+          </div>
+          <div class="bolao-row">
+            <div class="bolao-row-icon bi-cl">🌟</div>
+            <div class="bolao-row-info">
+              <div class="bolao-row-nome">Champions League</div>
+              <div class="bolao-row-sub">12 participantes · Encerrado</div>
+            </div>
+            <div class="bolao-row-right">
+              <div class="bolao-row-val">R$600</div>
+              <div class="bolao-row-part" style="color:#888">● Encerrado</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dcard">
+          <div class="dcard-title">Atividade recente <span>Hoje</span></div>
+          <div class="atividade"><div class="at-dot at-verde"></div><div class="at-txt"><strong>Ana Paula</strong> enviou palpites da Copa</div><div class="at-hora">2min</div></div>
+          <div class="atividade"><div class="at-dot at-ouro"></div><div class="at-txt"><strong>Resultado</strong> Brasil 3×1 Marrocos inserido</div><div class="at-hora">1h</div></div>
+          <div class="atividade"><div class="at-dot at-azul"></div><div class="at-txt"><strong>Carlos</strong> confirmou pagamento de R$50</div><div class="at-hora">3h</div></div>
+          <div class="atividade"><div class="at-dot at-verde"></div><div class="at-txt"><strong>5 novos</strong> participantes entraram via link</div><div class="at-hora">5h</div></div>
+          <div class="atividade"><div class="at-dot at-ouro"></div><div class="at-txt"><strong>Resultado</strong> Argentina 2×0 Argélia inserido</div><div class="at-hora">8h</div></div>
+          <div class="atividade"><div class="at-dot at-verde"></div><div class="at-txt"><strong>Rafael</strong> enviou palpites da Copa</div><div class="at-hora">10h</div></div>
+        </div>
+      </div>
+
+      <!-- Link do bolão -->
+      <div class="dcard">
+        <div class="dcard-title">Link do bolão — Copa do Mundo 2026</div>
+        <p style="font-size:.82rem;color:var(--cinza);margin-bottom:10px">Compartilhe este link com seus participantes. Eles entram direto, sem criar conta.</p>
+        <div class="convite-link">
+          <span>bolao.pro/copa2026/marcos-silva-xk4j</span>
+          <button class="copy-btn" onclick="copiarLink(this)">Copiar</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm">📱 Compartilhar WhatsApp</button>
+          <button class="btn btn-outline btn-sm">📋 Copiar link</button>
+          <button class="btn btn-outline btn-sm" onclick="showTela('participante')">👁 Ver como participante</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- TELA 3: VISÃO DO PARTICIPANTE -->
+<!-- ======================================================== -->
+<div class="tela" id="t-participante">
+  <header class="part-header">
+    <div class="part-logo">BolãoPro</div>
+    <div style="font-size:.8rem;color:var(--cinza)">bolao.pro/copa2026/marcos-silva-xk4j</div>
+  </header>
+
+  <div class="part-hero">
+    <div class="part-camp-badge">⚽ Copa do Mundo FIFA 2026</div>
+    <h2>Bolão do Marcos</h2>
+    <p>Canadá · México · Estados Unidos · 11 Jun – 19 Jul 2026</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-verde btn-sm">📝 Meus palpites</button>
+      <button class="btn btn-outline btn-sm">🏆 Ver ranking</button>
+    </div>
+    <div class="part-stats">
+      <div class="part-stat"><div class="part-stat-n">24</div><div class="part-stat-l">Participantes</div></div>
+      <div class="part-stat"><div class="part-stat-n">R$1.2k</div><div class="part-stat-l">Premiação</div></div>
+      <div class="part-stat"><div class="part-stat-n">72</div><div class="part-stat-l">Jogos</div></div>
+      <div class="part-stat"><div class="part-stat-n">8</div><div class="part-stat-l">Dias p/ início</div></div>
+    </div>
+  </div>
+
+  <div class="part-main">
+    <div class="part-tabs">
+      <button class="ptab ativo" onclick="switchTab('palpites',this)">📝 Palpites</button>
+      <button class="ptab" onclick="switchTab('ranking',this)">🥇 Ranking</button>
+      <button class="ptab" onclick="switchTab('jogos',this)">⚽ Jogos</button>
+    </div>
+
+    <!-- PALPITES -->
+    <div id="tab-palpites">
+      <div style="background:var(--card);border:1px solid var(--borda);border-radius:var(--r);padding:16px 18px;margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+          <div>
+            <div style="font-size:.7rem;color:var(--cinza);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600">Campeão</div>
+            <select style="width:100%;background:var(--card2);border:1px solid var(--borda);color:var(--branco);padding:8px 10px;border-radius:7px;font-size:.82rem">
+              <option>Selecione...</option><option selected>Brasil</option><option>Argentina</option><option>França</option><option>Alemanha</option><option>Portugal</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:.7rem;color:var(--cinza);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600">Vice</div>
+            <select style="width:100%;background:var(--card2);border:1px solid var(--borda);color:var(--branco);padding:8px 10px;border-radius:7px;font-size:.82rem">
+              <option>Selecione...</option><option>Brasil</option><option selected>Argentina</option><option>França</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:.7rem;color:var(--cinza);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600">Artilheiro</div>
+            <input type="text" value="Vinicius Jr." style="width:100%;background:var(--card2);border:1px solid var(--borda);color:var(--branco);padding:8px 10px;border-radius:7px;font-size:.82rem">
+          </div>
+        </div>
+        <div style="font-size:.75rem;color:var(--cinza)">🟢 Palpites salvos automaticamente</div>
+      </div>
+
+      <div class="fase-label">Grupo A</div>
+      <div class="jogo-card">
+        <div class="jc-time">México</div>
+        <div class="jc-score">
+          <input type="number" value="2" min="0" max="20">
+          <span class="jc-sep">×</span>
+          <input type="number" value="1" min="0" max="20">
+        </div>
+        <div class="jc-time">África do Sul</div>
+        <div class="jc-info">11/06 · 16:00<br>Cdade do México</div>
+      </div>
+      <div class="jogo-card">
+        <div class="jc-time">Coreia do Sul</div>
+        <div class="jc-score">
+          <input type="number" value="1" min="0" max="20">
+          <span class="jc-sep">×</span>
+          <input type="number" value="1" min="0" max="20">
+        </div>
+        <div class="jc-time">Rep. Tcheca</div>
+        <div class="jc-info">11/06 · 23:00<br>Guadalajara</div>
+      </div>
+
+      <div class="fase-label">Grupo C</div>
+      <div class="jogo-card jc-enc">
+        <div class="jc-time">Brasil</div>
+        <div class="jc-score">
+          <input type="number" value="3" min="0" max="20">
+          <span class="jc-sep">×</span>
+          <input type="number" value="0" min="0" max="20">
+        </div>
+        <div class="jc-time">Marrocos</div>
+        <div class="jc-info">13/06 · 19:00<br>Nova York</div>
+        <div class="jc-res">3–1</div>
+      </div>
+
+      <div style="margin-top:16px;text-align:center">
+        <button class="btn btn-verde" style="padding:12px 32px">💾 Salvar todos os palpites</button>
+      </div>
+    </div>
+
+    <!-- RANKING -->
+    <div id="tab-ranking" style="display:none">
+      <div style="overflow-x:auto;background:var(--card);border:1px solid var(--borda);border-radius:var(--r)">
+        <table class="rank-table" style="border-radius:var(--r);overflow:hidden">
+          <thead><tr><th>Pos.</th><th>Nome</th><th>Grupos</th><th>Oitavas</th><th>Semifinal</th><th>Camp/Vice/Art</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr style="background:rgba(0,230,118,.04)"><td class="rank-pos">🥇</td><td class="rank-nome">Ana Paula</td><td>145</td><td>80</td><td>40</td><td>80</td><td class="rank-pts">345</td></tr>
+            <tr><td class="rank-pos">🥈</td><td class="rank-nome">Carlos M.</td><td>130</td><td>60</td><td>40</td><td>40</td><td class="rank-pts">270</td></tr>
+            <tr><td class="rank-pos">🥉</td><td class="rank-nome">Rafael S.</td><td>120</td><td>60</td><td>25</td><td>40</td><td class="rank-pts">245</td></tr>
+            <tr><td class="rank-pos" style="color:var(--cinza)">4</td><td class="rank-nome" style="color:var(--verde)">Você</td><td>115</td><td>40</td><td>25</td><td>0</td><td class="rank-pts" style="color:var(--ouro)">180</td></tr>
+            <tr><td class="rank-pos" style="color:var(--cinza)">5</td><td class="rank-nome">João P.</td><td>100</td><td>40</td><td>0</td><td>0</td><td class="rank-pts">140</td></tr>
+            <tr><td class="rank-pos" style="color:var(--cinza)">6</td><td class="rank-nome">Fernanda</td><td>90</td><td>20</td><td>0</td><td>40</td><td class="rank-pts">150</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--borda);border-radius:var(--r);padding:18px;margin-top:14px">
+        <div style="font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:12px;color:var(--ouro)">💰 Premiação</div>
+        <div class="bolao-row"><div style="font-size:1.2rem;width:28px">🥇</div><div style="flex:1;font-size:.85rem;font-weight:600">Ana Paula</div><div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--verde)">R$ 600</div></div>
+        <div class="bolao-row"><div style="font-size:1.2rem;width:28px">🥈</div><div style="flex:1;font-size:.85rem;font-weight:600">Carlos M.</div><div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--verde)">R$ 240</div></div>
+        <div class="bolao-row"><div style="font-size:1.2rem;width:28px">🥉</div><div style="flex:1;font-size:.85rem;font-weight:600">Rafael S.</div><div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--verde)">R$ 180</div></div>
+      </div>
+    </div>
+
+    <!-- JOGOS -->
+    <div id="tab-jogos" style="display:none">
+      <div class="fase-label">Jogos recentes</div>
+      <div class="jogo-card jc-enc">
+        <div class="jc-time">Brasil</div>
+        <div style="text-align:center"><div class="jc-res">3–1</div><div style="font-size:.65rem;color:var(--cinza);margin-top:2px">Concluído</div></div>
+        <div class="jc-time">Marrocos</div>
+        <div class="jc-info">13/06 · 19:00<br>Nova York</div>
+      </div>
+      <div class="jogo-card jc-enc">
+        <div class="jc-time">Argentina</div>
+        <div style="text-align:center"><div class="jc-res">2–0</div><div style="font-size:.65rem;color:var(--cinza);margin-top:2px">Concluído</div></div>
+        <div class="jc-time">Argélia</div>
+        <div class="jc-info">16/06 · 22:00<br>Kansas City</div>
+      </div>
+      <div class="fase-label">Próximos jogos</div>
+      <div class="jogo-card">
+        <div class="jc-time">México</div>
+        <div style="text-align:center;color:var(--cinza);font-size:.85rem;font-weight:600">vs</div>
+        <div class="jc-time">Coreia do Sul</div>
+        <div class="jc-info">18/06 · 22:00<br>Guadalajara</div>
+      </div>
+      <div class="jogo-card">
+        <div class="jc-time">França</div>
+        <div style="text-align:center;color:var(--cinza);font-size:.85rem;font-weight:600">vs</div>
+        <div class="jc-time">Senegal</div>
+        <div class="jc-info">16/06 · 16:00<br>Nova York</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTela(id){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
+  document.getElementById('t-'+id).classList.add('ativa');
+  document.querySelectorAll('.snav-btn').forEach(b=>b.classList.remove('ativo'));
+  const map={landing:0,dashboard:1,participante:2};
+  document.querySelectorAll('.snav-btn')[map[id]].classList.add('ativo');
+  window.scrollTo(0,0);
+}
+
+function switchTab(tab, btn){
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('ativo'));
+  btn.classList.add('ativo');
+  document.getElementById('tab-palpites').style.display='none';
+  document.getElementById('tab-ranking').style.display='none';
+  document.getElementById('tab-jogos').style.display='none';
+  document.getElementById('tab-'+tab).style.display='block';
+}
+
+function copiarLink(btn){
+  btn.textContent='Copiado!';
+  btn.style.background='rgba(0,200,83,.4)';
+  setTimeout(()=>{btn.textContent='Copiar';btn.style.background='';},2000);
+}
+
+function showCriarBolao(){
+  alert('No sistema real: abre modal para escolher o campeonato, nome do bolão, valor da entrada e gera o link automaticamente!');
+}
+</script>
+</body>
+</html>
